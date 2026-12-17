@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal GDA — Gerenciador de Agenda (Demo Standalone Fluig)</title>
+  <link rel="icon" type="image/png" href="./resources/images/icon.png">
+
+  <!-- Fluig Style Guide CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/fluig-style-guide-quadrotti@0.0.2/dist/css/fluig-style-guide.min.css" rel="stylesheet">
+
+  <!-- Tailwind CSS (sem preflight para preservar o Fluig Style Guide) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      corePlugins: {
+        preflight: false
+      }
+    };
+  </script>
+
+  <!-- CSS do Projeto Portal GDA -->
+  <link rel="stylesheet" href="./resources/css/Portal_GDA.css">
+
+  <!-- Dependências exigidas pelo FLUIGC (jQuery, jQuery UI, Mustache, Moment) -->
+  <script src="https://code.jquery.com/jquery-2.2.4.min.js"></script>
+  <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mustache.js/2.3.2/mustache.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.4/moment-with-locales.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/fluig-style-guide-quadrotti@0.0.2/dist/js/fluig-style-guide.min.js"></script>
+
+  <style>
+    fieldset.proto-border {
+      border: 1px groove #ddd !important;
+      padding: 0 1.4em 1.4em 1.4em !important;
+      margin: 0 0 1.5em 0 !important;
+      -webkit-box-shadow: 0px 0px 0px 0px #000;
+      box-shadow: 0px 0px 0px 0px #000;
+    }
+    legend.proto-border {
+      width: inherit !important;
+      padding: 0 10px !important;
+      border-bottom: none !important;
+      font-weight: bold !important;
+      font-size: 16px !important;
+    }
+  </style>
+</head>
+<body>
+  <div id="MyWidget_1" class="super-widget wcm-widget-class fluig-style-guide" data-params="MyWidget.instance()">
+    <!-- Div do corpo declarada para alterar o background conforme etapa -->
+    <div class="corpo fluig-style-guide" id="corpo">
+
+      <!-- TELA INICIAL (HOME) -->
+      <div class="conteudoHome" id="conteudoHome">
+        <div class="container-home">
+          <header class="header" id="header">
+            <a href="https://www.totvs.com/fluig/" onclick="voltarMenu()" class="logo-home-badge" title="Portal GDA - Fluig">
+              <img src="https://portal.grupompr.com.br/img/fluig.png" alt="Logo Fluig" class="logo-home">
+            </a>
+          </header>
+
+          <div class="row column TextoHome">
+            <div class="col-lg-9 hero-text-wrapper">
+              <div class="text-neutral-50 font-sans hero-title">
+                Com TOTVS Fluig, sua empresa<br>
+                <span class="text-yellow">unifica processos, pessoas e sistemas</span><br>
+                com uma interface <span class="text-yellow">fácil de usar e intuitiva</span>
+              </div>
+              <div class="text-neutral-50 font-sans pt-5 hero-subtitle">
+                Mais de quatro mil clientes já usam as soluções do <span class="text-yellow">Fluig</span> para impulsionar os seus negócios
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Segundo Painel Informativo -->
+        <section class="info-section">
+          <div class="info-inner">
+            <div class="info-header">
+              <span class="info-eyebrow">Etapas do Agendamento</span>
+              <h1 class="info-section-title">O QUE VOCÊ PRECISA PREENCHER</h1>
+              <div class="info-title-divider"></div>
+            </div>
+
+            <div class="info-cards-grid">
+              <!-- Card 1: Dados -->
+              <article class="info-card">
+                <div class="info-card-top">
+                  <div class="info-card-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="3" y="4" width="18" height="16" rx="2"></rect>
+                      <line x1="7" y1="9" x2="17" y2="9"></line>
+                      <line x1="7" y1="13" x2="17" y2="13"></line>
+                      <line x1="7" y1="17" x2="12" y2="17"></line>
+                    </svg>
+                  </div>
+                  <span class="info-card-step">01</span>
+                </div>
+                <h2 class="info-card-title">DADOS</h2>
+                <p class="info-card-text">
+                  Informe dados como nome do arquiteto, email, a categoria e subcategoria em que ele(a) se encaixa.
+                </p>
+              </article>
+
+              <!-- Card 2: Modalidade -->
+              <article class="info-card">
+                <div class="info-card-top">
+                  <div class="info-card-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                      <circle cx="9" cy="7" r="4"></circle>
+                      <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                      <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                    </svg>
+                  </div>
+                  <span class="info-card-step">02</span>
+                </div>
+                <h2 class="info-card-title">MODALIDADE</h2>
+                <p class="info-card-text">
+                  Deixe claro o tipo de evento em que o(a) executivo(a) irá participar para a automatização do convite.
+                </p>
+              </article>
+
+              <!-- Card 3: Contato -->
+              <article class="info-card">
+                <div class="info-card-top">
+                  <div class="info-card-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                  </div>
+                  <span class="info-card-step">03</span>
+                </div>
+                <h2 class="info-card-title">CONTATO</h2>
+                <p class="info-card-text">
+                  Compartilhe informações referentes ao nome, cargo, e-mail e telefone de contato com WhatsApp.
+                </p>
+              </article>
+
+              <!-- Card 4: Briefing -->
+              <article class="info-card">
+                <div class="info-card-top">
+                  <div class="info-card-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <line x1="10" y1="9" x2="8" y2="9"></line>
+                    </svg>
+                  </div>
+                  <span class="info-card-step">04</span>
+                </div>
+                <h2 class="info-card-title">BRIEFING</h2>
+                <p class="info-card-text">
+                  Digite informações, contexto técnico e instruções precisas e essenciais para a reunião.
+                </p>
+              </article>
+            </div>
+
+            <div class="info-cta">
+              <button type="button" class="btn btn-primary btn-lg info-cta-btn" onclick="formARQ()" id="preencha">
+                Preencha
+              </button>
+            </div>
+          </div>
+        </section>
+        <button
+          type="button"
+          id="btnScrollPreencha"
+          class="scroll-to-cta-btn"
+          onclick="scrollParaPreencha()"
+          aria-label="Rolar até o botão Preencha"
+          title="Ir para o botão Preencha">
+          <span class="scroll-to-cta-label">Preencher</span>
+          <span class="scroll-to-cta-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="6 9 12 15 18 9"></polyline>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <!-- ÁREA DE FORMULÁRIOS -->
+      <div id="formularios">
+        <div id="ARQ" style="display: none;">
+          <form role="form" id="formulario" onsubmit="return false;">
+
+            <!-- ETAPA 1: Seleção de Arquiteto (ARQ) e Data -->
+            <section class="container cadastro" id="painel1">
+              <div class="progress">
+                <div class="progress-bar progress-bar-xs" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="barra" style="width: 0%;">
+                  <span class="sr-only">0% Complete</span>
+                </div>
+              </div>
+
+              <div class="card-top-bar">
+                <img src="./resources/images/logo_totvs.png" onerror="this.style.display='none'" class="logo-painel hidden-xs" alt="Logo TOTVS">
+                <header class="h2 card-title">ARQ — Seleção de Executivo</header>
+                <span class="step-badge">Etapa 1 de 3</span>
+              </div>
+
+              <div class="demo-banner">
+                <strong>Simulação de Datasets Ativa:</strong> Para demonstração, a seleção automatica dos valores são chumbados (hardcoded).
+              </div>
+
+              <div class="form">
+                <input type="hidden" id="matricula" name="matricula">
+                <input type="hidden" id="matriculasolicit" name="matriculasolicit">
+
+                <div class="column row-flex">
+                  <div class="input-box flex-1">
+                    <label for="ctgs"><i class="flaticon flaticon-order icon-sm" aria-hidden="true"></i> Categoria</label>
+                    <div class="select-box">
+                      <select required id="ctgs" name="ctgs" class="form-control" onchange="filtrosubcat()">
+                        <option hidden value="">Selecione sua Categoria</option>
+                        <option value="APPS">APPS</option>
+                        <option value="AUTOMAÇÃO COMERCIAL">AUTOMAÇÃO COMERCIAL</option>
+                        <option value="COMÉRCIO EXTERIOR">COMÉRCIO EXTERIOR</option>
+                        <option value="CONCESSIONÁRIAS">CONCESSIONÁRIAS</option>
+                        <option value="CONTROLADORIA">CONTROLADORIA</option>
+                        <option value="CRM">CRM</option>
+                        <option value="DIST. E LOGISTICA">DIST. E LOGISTICA</option>
+                        <option value="EDUCACIONAL">EDUCACIONAL</option>
+                        <option value="FLUIG">FLUIG</option>
+                        <option value="MANUFATURA">MANUFATURA</option>
+                        <option value="MATERIAIS E PRODUÇÃO">MATERIAIS E PRODUÇÃO</option>
+                        <option value="PAINÉIS">PAINÉIS</option>
+                        <option value="RECURSOS HUMANOS">RECURSOS HUMANOS</option>
+                        <option value="RENTAL">RENTAL</option>
+                        <option value="SAÚDE">SAÚDE</option>
+                        <option value="SERVIÇOS">SERVIÇOS</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="input-box flex-1">
+                    <label for="sctgs"><i class="flaticon flaticon-toc icon-sm" aria-hidden="true"></i> SubCategoria</label>
+                    <div class="select-box">
+                      <select required id="sctgs" name="sctgs" class="form-control">
+                        <option hidden value="">Selecione primeiro a Categoria</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="input-box flex-1">
+                    <label for="mod"><i class="flaticon flaticon-assignment-turned-in icon-sm" aria-hidden="true"></i> Modalidade</label>
+                    <div class="select-box">
+                      <select required id="mod" name="mod" class="form-control" onchange="atualizarBarraPainel1()">
+                        <option hidden value="">Selecione sua Modalidade</option>
+                        <option value="Presencial">Presencial</option>
+                        <option value="Online">Online</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="agoravaimano action-btn-box" id="lupa">
+                    <button class="btn btn-primary lupa" type="button" title="Pesquisar Arquiteto no Dataset" onclick="BuscaInfo()">
+                      <i class="flaticon flaticon-search icon-sm" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Tabela caso exista mais de um arquiteto para a mesma subcategoria -->
+                <div class="column" id="tabela">
+                  <div class="input-box w-full" style="margin-top: 10px;">
+                    <table class="table table-hover table-bordered" id="tablesconder" style="display: none;">
+                      <thead>
+                        <tr>
+                          <th style="width: 90px; text-align: center;">Selecionar</th>
+                          <th>Nome do Arquiteto (ARQ)</th>
+                          <th>E-mail</th>
+                        </tr>
+                      </thead>
+                      <tbody id="tbDadosMIT"></tbody>
+                    </table>
+                  </div>
+                </div>
+
+                <!-- Data e horário inicial da reunião -->
+                <div class="column">
+                  <div class="input-box w-full">
+                    <label for="diaehora"><i class="flaticon flaticon-clock icon-sm" aria-hidden="true"></i> Data e hora para a reunião</label>
+                    <input type="text" class="form-control" name="diaehora" id="diaehora" placeholder="00/00/0000 00:00" maxlength="16" autocomplete="off" onclick="preenchebarra100()" onchange="atualizarBarraPainel1()">
+                  </div>
+                </div>
+
+                <!-- Campos automáticos do ARQ selecionado -->
+                <div class="column row-flex">
+                  <div class="input-box flex-1">
+                    <label for="arq"><i class="flaticon flaticon-card-user icon-sm" aria-hidden="true"></i> ARQ</label>
+                    <input type="text" placeholder="Preenchimento automático pela lupa" required id="arq" name="arq" disabled>
+                  </div>
+                  <div class="input-box flex-1">
+                    <label for="email"><i class="flaticon flaticon-email icon-sm" aria-hidden="true"></i> E-mail</label>
+                    <input type="text" placeholder="Preenchimento automático pela lupa" required id="email" name="email" disabled>
+                  </div>
+                </div>
+
+                <!-- Navegação Etapa 1 -->
+                <div class="column nav-buttons" id="botaoClient">
+                  <div class="agoravaimano">
+                    <button class="btn btn-default" type="button" onclick="voltarMenu()">
+                      <i class="fluigicon fluigicon-chevron-left icon-sm" aria-hidden="true"></i> Voltar ao Início
+                    </button>
+                  </div>
+                  <div class="agoravaimano">
+                    <button class="btn btn-primary" type="button" onclick="mostraProspect()">
+                      Cliente / Prospect <i class="fluigicon fluigicon-chevron-right icon-sm" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ETAPA 2: Cliente / Prospect -->
+            <section class="container clienteProspect" style="display: none;" id="clienteProspect">
+              <div class="progress">
+                <div class="progress-bar progress-bar-xs" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" id="barracnpj" style="width: 0%;">
+                  <span class="sr-only">0% Complete</span>
+                </div>
+              </div>
+
+              <div class="card-top-bar">
+                <img src="./resources/images/logo_totvs.png" onerror="this.style.display='none'" class="logo-painel hidden-xs" alt="Logo TOTVS">
+                <header class="h2 card-title">Cliente / Prospect</header>
+                <span class="step-badge">Etapa 2 de 3</span>
+              </div>
+
+              <div class="demo-banner">
+                <strong>Atalhos de CNPJ para teste:</strong>
+                <button type="button" class="btn btn-xs btn-info" onclick="preencherCnpjExemplo('53.113.791/0001-22')">
+                  53.113.791/0001-22 (TOTVS — 2 contatos no Dataset)
+                </button>
+                <button type="button" class="btn btn-xs btn-info" onclick="preencherCnpjExemplo('60.746.948/0001-12')">
+                  60.746.948/0001-12 (Alfa Metais — Dataset)
+                </button>
+                <button type="button" class="btn btn-xs btn-default" onclick="preencherCnpjExemplo('12.345.678/0001-90')">
+                  12.345.678/0001-90 (Novo Prospect — ReceitaWS Mock)
+                </button>
+              </div>
+
+              <div class="form">
+                <div class="column row-flex">
+                  <div class="input-box flex-1">
+                    <label for="cnpj"><i class="fluigicon fluigicon-search-test icon-sm" aria-hidden="true"></i> CNPJ:</label>
+                    <input id="cnpj" name="cnpj" onclick="preenchebarracnpj()" placeholder="00.000.000/0000-00" required type="text" maxlength="18" oninput="mascaraCnpj(this)">
+                  </div>
+                  <div class="agoravaimano action-btn-box">
+                    <button class="btn btn-primary lupa" type="button" title="Consultar CNPJ" onclick="buscacnpj()">
+                      <i class="flaticon flaticon-search icon-sm" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Campos preenchidos após busca de CNPJ -->
+                <div id="resto" style="display: none;">
+                  <div class="column row-flex">
+                    <div class="input-box flex-1">
+                      <label for="razao"><i class="flaticon flaticon-assignment-ind icon-sm" aria-hidden="true"></i> Razão Social:</label>
+                      <input id="razao" name="razao" type="text" disabled>
+                    </div>
+                    <div class="input-box flex-1">
+                      <label for="fantasia"><i class="fluigicon fluigicon-group-school-note icon-sm" aria-hidden="true"></i> Nome Fantasia:</label>
+                      <input id="fantasia" name="fantasia" type="text" disabled>
+                    </div>
+                    <div class="input-box flex-1">
+                      <label for="cnpj1"><i class="fluigicon fluigicon-search-test icon-sm" aria-hidden="true"></i> CNPJ Confirmado:</label>
+                      <input id="cnpj1" name="cnpj1" placeholder="00.000.000/0000-00" type="text" maxlength="18" disabled>
+                    </div>
+                  </div>
+
+                  <div class="column row-flex">
+                    <div class="input-box flex-1">
+                      <label for="cep"><i class="fluigicon fluigicon-flag icon-sm" aria-hidden="true"></i> CEP:</label>
+                      <input id="cep" name="cep" placeholder="CEP" type="text" disabled>
+                    </div>
+                    <div class="input-box flex-1">
+                      <label for="estado"><i class="fluigicon fluigicon-flag icon-sm" aria-hidden="true"></i> Estado:</label>
+                      <input id="estado" name="estado" placeholder="UF" type="text" disabled>
+                    </div>
+                    <div class="input-box flex-1">
+                      <label for="cidade"><i class="fluigicon fluigicon-flag icon-sm" aria-hidden="true"></i> Cidade:</label>
+                      <input id="cidade" name="cidade" placeholder="Cidade" type="text" disabled>
+                    </div>
+                  </div>
+
+                  <div class="column row-flex">
+                    <div class="input-box flex-1">
+                      <label for="logradouro"><i class="fluigicon fluigicon-flag icon-sm" aria-hidden="true"></i> Logradouro:</label>
+                      <input id="logradouro" name="logradouro" placeholder="Logradouro" type="text" disabled>
+                    </div>
+                    <div class="input-box flex-1">
+                      <label for="atv"><i class="fluigicon fluigicon-article-square icon-sm" aria-hidden="true"></i> Atividade Principal:</label>
+                      <input id="atv" name="atv" placeholder="Atividade Principal" type="text" disabled>
+                    </div>
+                  </div>
+
+                  <div class="column row-flex">
+                    <div class="contact-wrapper flex-1" id="contact"></div>
+
+                    <div class="input-box flex-1">
+                      <label for="emailClient"><i class="flaticon flaticon-email icon-sm" aria-hidden="true"></i> Email do Contato:</label>
+                      <input type="email" placeholder="contato@empresa.com.br" id="emailClient" name="emailClient" required>
+                    </div>
+
+                    <div class="input-box flex-1">
+                      <label for="cargo"><i class="fluigicon fluigicon-group-school-note icon-sm" aria-hidden="true"></i> Cargo:</label>
+                      <input id="cargo" name="cargo" placeholder="Ex: Diretor de TI" type="text" required>
+                    </div>
+
+                    <div class="input-box flex-1">
+                      <label for="wpp"><i class="flaticon flaticon-contact-phone icon-sm" aria-hidden="true"></i> WhatsApp:</label>
+                      <input id="wpp" name="wpp" placeholder="11 99999-9999" required type="text" maxlength="13" oninput="mascaraTelefone(this)">
+                    </div>
+                  </div>
+
+                  <div class="column">
+                    <div class="input-box w-full">
+                      <label for="briefing"><i class="flaticon flaticon-assignment icon-sm" aria-hidden="true"></i> Briefing da Reunião</label>
+                      <textarea class="form-control no-resize" name="briefing" id="briefing" rows="5" maxlength="4000" placeholder="Digite informações, escopo técnico e instruções essenciais da reunião..." required onclick="preenchebarracnpj100()" oninput="atualizarBarraCnpj()"></textarea>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="column nav-buttons" id="botaoConvi" style="display: none;">
+                  <div class="agoravaimano">
+                    <button class="btn btn-default" type="button" onclick="voltaARQ()">
+                      <i class="fluigicon fluigicon-chevron-left icon-sm" aria-hidden="true"></i> Voltar (ARQ)
+                    </button>
+                  </div>
+                  <div class="agoravaimano">
+                    <button class="btn btn-primary" type="button" onclick="mostraConvidado()">
+                      Área de Convidados <i class="fluigicon fluigicon-chevron-right icon-sm" aria-hidden="true"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- ETAPA 3: Área de Convidados (Datatable) -->
+            <section class="container painelConvidados mb-11" id="painelConvidados" style="display: none;">
+              <div class="card-top-bar">
+                <img src="./resources/images/logo_totvs.png" onerror="this.style.display='none'" class="logo-painel hidden-xs" alt="Logo TOTVS">
+                <header class="h2 card-title">
+                  <i class="flaticon flaticon-supervisor-account icon-md" aria-hidden="true"></i> Área de Convidados
+                </header>
+                <span class="step-badge">Etapa 3 de 3</span>
+              </div>
+
+              <div class="demo-banner">
+                <strong>Dica:</strong> Utilize <b>Adicionar</b> para incluir novos participantes, ou clique sobre uma linha existente para usar <b>Editar</b> ou <b>Remover</b>.
+              </div>
+
+              <div class="bs-example">
+                <div class="row">
+                  <div class="col-md-12 scrooltable target" id="target" data-isolated-scroll>
+                    <script type="text/template" class="mydatatable-template-row-area-buttons">
+                      <div id="datatable-area" class="panel-heading">
+                        <div class="row">
+                          <div id="datatable-area-action" class="col-md-12">
+                            <button type="button" class="btn btn-primary" data-datatable-add-row>
+                              <i class="fluigicon fluigicon-plus icon-xs"></i> Adicionar
+                            </button>
+                            <button type="button" class="btn btn-danger" data-datatable-del-row>
+                              <i class="fluigicon fluigicon-trash icon-xs"></i> Remover
+                            </button>
+                            <button type="button" class="btn btn-default" data-datatable-edit-row>
+                              <i class="fluigicon fluigicon-pencil icon-xs"></i> Editar
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </script>
+                    <div id="tabela_1" class="tabela" name="tabela"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form">
+                <div class="column nav-buttons" id="colunaBotoes">
+                  <div class="agoravaimano">
+                    <button class="btn btn-default" type="button" onclick="voltaCliente()">
+                      <i class="fluigicon fluigicon-chevron-left icon-sm" aria-hidden="true"></i> Voltar (Cliente)
+                    </button>
+                  </div>
+                  <div class="agoravaimano">
+                    <button type="button" class="btn btn-success btn-lg" onclick="criaRegistro()">
+                      <i class="fluigicon fluigicon-check-circle-on icon-sm"></i> Enviar Solicitação
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+          </form>
+
+          <!-- ETAPA 4: Resumo de Sucesso -->
+          <div class="sucesso" id="sucesso" style="display: none;">
+            <div class="meio">
+              <div class="memeio">
+                <h1>Sua solicitação foi iniciada com sucesso!</h1>
+                <h2 class="lead">Confira abaixo o resumo enviado ao workflow do Fluig</h2>
+              </div>
+
+              <div class="solicit-box" id="solicit"></div>
+
+              <div class="flex justify-center fs-lg-margin-top" style="gap: 12px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-default" onclick="toggleSoapPreview()">
+                  Ver XML SOAP Simulado (simpleStartProcess)
+                </button>
+                <button type="button" class="btn btn-primary" onclick="voltarMenu()">
+                  Voltar para o menu inicial
+                </button>
+              </div>
+
+              <pre id="soapPreviewBox" class="soap-preview" style="display: none;"></pre>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Template Mustache para Edição Inline na Datatable -->
+  <script type="text/template" class="template_datatable_edit">
+    <tr id="area-edit" class="{{classSelected}}">
+      <td>
+        <input type="text" class="datatable-edit form-control" value="{{Nome}}" id="datatable-input-Nome">
+      </td>
+      <td>
+        <input type="email" class="form-control" value="{{Email}}" id="datatable-input-Email">
+      </td>
+      <td style="width: 110px; text-align: center;">
+        <button type="button" class="btn btn-success btn-sm" data-update-row>Salvar</button>
+      </td>
+    </tr>
+  </script>
+
+  <!-- Motor Mock do Ambiente Fluig + Script do Widget -->
+  <script type="text/javascript" src="./resources/js/fluig-mock.js"></script>
+  <script type="text/javascript" src="./resources/js/Portal_GDA.js"></script>
+</body>
+</html>

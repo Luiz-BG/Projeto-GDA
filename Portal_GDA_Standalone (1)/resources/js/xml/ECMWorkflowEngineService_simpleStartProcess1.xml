@@ -1,0 +1,81 @@
+<soapenv:Envelope xmlns:soapenv="http://schemas.xmlsoap.org/soap/envelope/" xmlns:ws="http://ws.workflow.ecm.technology.totvs.com/">
+	<soapenv:Header />
+	<soapenv:Body>
+		<ws:simpleStartProcess>
+			<username></username>
+			<password></password>
+			<companyId>1</companyId>
+			<processId></processId>
+			<comments></comments>
+			<attachments>
+
+			</attachments>
+			<cardData>
+				<item>
+					<item>nome</item>
+					<item name="nome"></item>
+				</item>
+				<item>
+					<item>email</item>
+					<item name="email"></item>
+				</item>
+				<item>
+					<item>segmentos</item>
+					<item name="unidade"></item>
+				</item>
+				<item>
+					<item>modalidade</item>
+					<item name="modalidade"></item>
+				</item>
+				<item>
+					<item>segmentosL2</item>
+					<item name="segmento"></item>
+				</item>
+				<item>
+					<item>emailClient</item>
+					<item name="emailcliente"></item>
+				</item>
+				<item>
+					<item>cnpj</item>
+					<item name="cnpj"></item>
+				</item>
+				<item>
+					<item>cargo</item>
+					<item name="cargo"></item>
+				</item>
+				<item>
+					<item>wpp</item>
+					<item name="wpp"></item>
+				</item>
+				<item>
+					<item>razao</item>
+					<item name="razao"></item>
+				</item>
+				<item>
+					<item>contato</item>
+					<item name="contato"></item>
+				</item>
+				<item>
+					<item>briefing</item>
+					<item name="briefing"></item>
+				</item>
+				<item>
+					<item>solicit</item>
+					<item name="solicit"></item>
+				</item>
+				<item>
+					<item>diaehora</item>
+					<item name="diaehora"></item>
+				</item>
+				<item>
+					<item>matricula</item>
+					<item name="matricula"></item>
+				</item>
+				<item>
+					<item>matriculasolicit</item>
+					<item name="matriculasolicit"></item>
+				</item>
+			</cardData>
+		</ws:simpleStartProcess>
+	</soapenv:Body>
+</soapenv:Envelope>
